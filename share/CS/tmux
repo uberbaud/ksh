@@ -42,6 +42,7 @@ lock-server
 lock-session
 move-pane
 move-window
+new-pane
 new-session
 new-window
 next-layout
@@ -85,6 +86,7 @@ suspend-client
 swap-pane
 swap-window
 switch-client
+switch-mode
 unbind-key
 unlink-window
 wait-for

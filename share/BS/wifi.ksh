@@ -58,4 +58,5 @@ IFS='
 #   ^ capture a newline in a variable
 main $(<$WIFI_DEFAULT); exit
 
+
 # Copyright (C) 2020 by Tom Davis <tom@greyshirt.net>.

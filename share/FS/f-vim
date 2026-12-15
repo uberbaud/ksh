@@ -1,0 +1,15 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-14:19.02.00z/58b26f3>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION ^G(no arguments)^g
+#:   Wrapper
+
+needs f-v
+function f-vis {
+	X11TERM_CLASS=Neovim		\
+	X11TERM_NAME=neovim			\
+	VISUAL=/usr/local/bin/nvim	\
+	f-v "$@"
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

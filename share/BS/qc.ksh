@@ -2,7 +2,7 @@
 # <@(#)tag:tw.csongor.greyshirt.net,2022-05-04,17.26.12z/54c81ba>
 # vim: ft=ksh ts=4 tw=72 noexpandtab nowrap foldmethod=marker
 
-set -o nounset;: ${FPATH:?Run from within KSH}
+set -o nounset;: "${FPATH:?Run from within KSH}"
 
 # Usage {{{1
 this_pgm=${0##*/}
@@ -39,7 +39,7 @@ while getopts ':vh' Option; do
 		v)	verbose=true;													;;
 		h)	usage;															;;
 		\?)	die USAGE "Invalid option: ^B-$OPTARG^b.";						;;
-		\:)	die USAGE "Option ^B-$OPTARG^b requires an argument.";			;;
+		:)	die USAGE "Option ^B-$OPTARG^b requires an argument.";			;;
 		*)	bad-programmer "No getopts action defined for ^T-$Option^t.";	;;
 	esac
 done
@@ -79,7 +79,7 @@ function write-file { #{{{1
 		    CFLAGS  += -std=c23
 		 + -------------------------------------------------------------------- */
 
-		#include <notify_usr.h> /* sparkle(),message(),inform(),caution(),die() */
+		#include <notify_usr.h> /* sparkle, message, brief, bleat, bail, balk */
 		#include <dbg_chkpnt.h> /* DBG_CHKPNT, DBG_LOGIT(msg) */
 		
 		#pragma clang diagnostic push
@@ -105,7 +105,7 @@ function write-file { #{{{1
 
 		    synop();
 
-		    inform( "sizeof(^Vx^v): ^B%lu^b\n", sizeof(x) );
+		    brief( "sizeof(^Vx^v): ^B%lu^b\n", sizeof(x) );
 
 		    return 0;
 		}

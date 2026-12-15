@@ -8,7 +8,7 @@ use open qw( :std :encoding(UTF-8) );   # undeclared streams in UTF-8
 #use Unicode::Normalize;                # decompose in, recompose out
 use Encode qw(decode);
 use File::Which;
-use Tw::Toolkit qw(sparkle bolt bleat brief NOT_IMPLEMENTED);  # also commify
+use Tw::Toolkit qw(sparkle bail bleat brief NOT_IMPLEMENTED);  # also commify
 use JSON;
 use File::Which;
 use List::Util qw(zip_shortest);
@@ -81,7 +81,7 @@ sub maxtag ($a,$b) { # {{{1
     return $b if $b_pre gt $a_pre;
     # $a_pre and $b_pre are equal;
     return $a if $a_num > $b_num;
-    return $b if $b_num > $b_num;
+    return $b if $b_num > $a_num;
     # should never be here
     bleat("tags ^T%s^t and ^T%s^t are unexpectedly equal.", $a, $b);
     return $a; # either would do, they're the same!
@@ -121,7 +121,7 @@ my $verbose = 0;
 usage if (@ARGV);
 
 chdir $mailstore
-    or bolt('Could not ^Tcd^t to ^B%s^b.',$mailstore);
+    or bail('Could not ^Tcd^t to ^B%s^b.',$mailstore);
 
 clean_inactive_pages();
 refresh_msg_list();

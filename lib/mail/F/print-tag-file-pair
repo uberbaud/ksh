@@ -1,0 +1,14 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:02.11.16z/42caed9>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION
+#:   prints tag file pair
+
+function print-tag-file-pair {
+	local b
+	# $work and $common defined in calling function amalgamate-lists 
+	b=${1#"$work/"}; b=${b%"$common"}
+	print -r -- "    \"$b\": $(<$1)${2:+,}"
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

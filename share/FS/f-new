@@ -11,7 +11,7 @@ function f-new {
 	local new o c
 	new=/home/tw/bin/perl/new.pl
 	for o in "$@" ''; do
-		[[ $o == -[hTVXHN] ]]&& break
+		[[ $o == -[hnTVXHN] ]]&& break
 	done
 	if [[ -z $o ]]; then			# There *is* a list or show flag
 		\in-new-term $new "$@"

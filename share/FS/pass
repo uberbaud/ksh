@@ -8,6 +8,7 @@
 #:     ^T-E^t use ^Tpass-ed^t (edit password for an existing ^Udomain^u),
 #:     ^T-L^t use ^Tpass-find^t (lists matching password ^Udomains^u),
 #:     ^T-M^t use ^Tpass-mail^t (lists ^[matching^] mail accounts),
+#:     ^T-R^t use ^Tpass-refresh^t (create a new password for account),
 #:   or
 #:     if there is only one parameter and it isn't ^T-h^t,
 #:     use ^Tpass-show^t (show record for matching ^Udomain^u),
@@ -23,6 +24,7 @@ function pass {
 		-E)	which=ed; shift;					;;
 		-L)	which=find; shift;					;;
 		-M)	which=mail; shift;					;;
+		-R) which=refresh; shift;				;;
 		-h)	which=gen
 			sparkle <<-\
 			==SPARKLE==

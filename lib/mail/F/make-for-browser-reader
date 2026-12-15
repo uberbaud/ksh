@@ -1,0 +1,20 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:02.11.16z/5c17260>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION
+#:   makes for browser reader
+
+function make-for-browser-reader {
+	local webmsg
+	webmsg=$PREFIX-$1
+	cp "${1:?}" "$webMailStore"/$webmsg
+	chmod a+r "$webMailStore/$webmsg"
+
+	set -- $(list-msgs)
+	local l m
+	for m { l=${l:+$l,}\"$m\"; }
+	print -r -- "[$l]" > $webMailStore/work/$PREFIX-msg-list.json
+	amalgamate-lists >$webMailStore/msg-list.json
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

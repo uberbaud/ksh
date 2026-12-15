@@ -225,7 +225,7 @@ function mk-app-starter { # {{{1
 	  }
 
 	chgrp usrapp "$1" || warn "Could not set group on ^S$1^s."
-	chmod g+rx "$1" &&
+	chmod 0554 "$1" &&
 		ci -u -i -t"-Start $APP as its own user in <$GRPNAME> group"  "$1"
 
 } # }}}1

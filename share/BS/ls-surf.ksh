@@ -2,7 +2,7 @@
 # <@(#)tag:csongor.greyshirt.net,2017-08-14:tw/20.15.09z/2a9f555>
 # vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab nowrap
 
-set -o nounset;: ${FPATH:?Run from within KSH}
+set -o nounset;: "${FPATH:?Run from within KSH}"
 
 fmtVerbose='%-11s %-11s %s\n'
 
@@ -25,14 +25,14 @@ function usage {
 # process -options {{{1
 function bad_programmer {	# {{{2
 	die 'Programmer error:'	\
-		"  No getopts action defined for [1m-$1[22m."
+		"  No getopts action defined for ^B-$1^b."
   };	# }}}2
 while getopts ':vh' Option; do
 	case $Option in
 		v)	show=show-verbose;										;;
 		h)	usage;													;;
-		\?)	die "Invalid option: [1m-$OPTARG[22m.";				;;
-		\:)	die "Option [1m-$OPTARG[22m requires an argument.";	;;
+		\?)	die "Invalid option: ^B-$OPTARG^b.";				;;
+		:)	die "Option ^B-$OPTARG^b requires an argument.";	;;
 		*)	bad_programmer "$Option";								;;
 	esac
 done
@@ -40,13 +40,13 @@ done
 shift $((OPTIND-1))
 # ready to process non '-' prefixed arguments
 # /options }}}1
-function show-regular-header { }
+function show-regular-header { :; }
 function show-regular { printf '%s\n' "$2"; }
 function show-verbose-header { printf "$fmtVerbose" WINID PID URL; }
 function show-verbose { # {{{1
 	printf "$fmtVerbose" $1 $(xprop -id $1 _NET_WM_PID|tr -cd [0-9]) $2;
 } # }}}1
-function show-regular-nosurfs { }
+function show-regular-nosurfs { :; }
 function show-verbose-nosurfs { warn 'No Surfs found.'; }
 function get-surf-uri { # {{{1
 	local url

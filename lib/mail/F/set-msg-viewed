@@ -1,0 +1,12 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:01.41.31z/56741c3>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION ^Umsgno^u
+#:   Add to viewed list for accounting
+
+needs mark
+function set-msg-viewed {
+	mark +inbox ${1:?Missing msg number} -sequence viewed -add -nozero
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

@@ -1,0 +1,24 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-09-29:17.31.36z/9ea5ad>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION ^Ufile^u ^[^Ufile2^u ^S…]^s
+#:   Moves some files to /home/tw/CheckIt/
+
+function checkit {
+	local f p checkit
+	checkit=/home/tw/CheckIt
+	for f; do
+		needs-file -or-warn "$f" || continue
+		p=$(realpath "$f") || {
+			warn "^B$f^b: weirdly realpath fails."
+			continue
+		  }
+		[[ $p == $checkit/* ]]&& {
+			warn "^B$f^b is a file in ^B$checkit^b."
+			continue
+		  }
+		mv -i "$p" "$checkit" || warn "Could not move ^B$f^b."
+	done
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

@@ -1,5 +1,4 @@
 #!/bin/ksh
-
 set -u; : ${FPATH:?No FPATH}
 
 this_pgm=${0##*/}

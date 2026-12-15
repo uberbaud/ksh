@@ -6,11 +6,11 @@
 
 needs find-function resolve-alias shquote in-new-term
 function f-v {
-	local o opts i=0 cmdexp filexp edit ecmd
-	edit=${USRBIN:?}/v
+	local o opts i=0 cmdexp filexp edcmd termcmd
+	edcmd=${USRBIN:?}/v
 
 	# NO parameters, so short circuit all the others
-	(($#))|| { \in-new-term "$edit"; return; }
+	(($#))|| { \in-new-term "$edcmd"; return; }
 
 	for o; do
 		[[ $1 == -* ]]|| break
@@ -19,12 +19,12 @@ function f-v {
 	done
 
 	# no file to exit, so -h or -v?
-	(($#))|| { "$edit" "${opts[@]}" && return; }
+	(($#))|| { "$edcmd" "${opts[@]}" && return; }
 
 	filexp=$1
 	(($#))&& shift
-	# ZSH inspired =word -> $(which word)
-	[[ $filexp == =* && ! -f $filexp ]]&& {
+	#================================[ ZSH inspired =word -> $(which word) ]===
+	if [[ $filexp == =* && ! -f $filexp ]]; then
 		filexp=${filexp#=}
 		cmdexp=$(command -v "$filexp") ||
 			die "Could not resolve ^B$filexp^b."
@@ -33,23 +33,22 @@ function f-v {
 		else
 			filexp=$cmdexp
 		fi
-		# If we're here, we've resolve a function or executabl, and
+		# If we're here, we've resolve a function or executable, and
 		# if it's an executable, we've been given the full path, so
 		# if it doesn't start with '/', it's a function, so find the
 		# path.
 		[[ $filexp != /* ]]&&
 			filexp=$(find-function "$filexp")
-	  }
-	# Perl modules in $USR_PLIB
-	[[ $filexp == *::* && -n ${USR_PLIB:-} ]]&& {
+
+	#==========================================[ Perl modules in $USR_PLIB ]===
+	elif [[ $filexp == *::* && -n ${USR_PLIB:-} ]]; then
 		local F
 		gsub :: / "$filexp" F
 		F=$USR_PLIB/$F.pm
 		[[ -f $F ]]&& filexp=$F
-	  }
-	set -- in-new-term "$edit" ${opts[*]:+"${opts[@]}"} "$filexp" "$@"
-	# remove in-new-term if there's no WINDOWID
-	[[ -n ${WINDOWID:-} ]]|| shift
+	fi
+	[[ -n ${WINDOWID:-} ]]&& termcmd=in-new-term
+	set -- ${termcmd:-} "$edcmd" ${opts[*]:+"${opts[@]}"} "$filexp" "$@"
 	"$@"
 }
 

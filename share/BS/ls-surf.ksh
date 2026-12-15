@@ -40,13 +40,13 @@ done
 shift $((OPTIND-1))
 # ready to process non '-' prefixed arguments
 # /options }}}1
-function show-regular-header { }
+function show-regular-header { :; }
 function show-regular { printf '%s\n' "$2"; }
 function show-verbose-header { printf "$fmtVerbose" WINID PID URL; }
 function show-verbose { # {{{1
 	printf "$fmtVerbose" $1 $(xprop -id $1 _NET_WM_PID|tr -cd [0-9]) $2;
 } # }}}1
-function show-regular-nosurfs { }
+function show-regular-nosurfs { :; }
 function show-verbose-nosurfs { warn 'No Surfs found.'; }
 function get-surf-uri { # {{{1
 	local url

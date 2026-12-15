@@ -1,0 +1,52 @@
+#!/bin/ksh
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:01.25.30z/270018e>
+# vim: ft=ksh ts=4 tw=72 noexpandtab nowrap foldmethod=marker
+
+set -o nounset;: "${FPATH:?Run from within KSH}"
+
+DEFAULT_FLDR=inbox
+fERRs=.webview.out
+webMailStore=/var/www/htdocs/twSite/mailstore
+mailWork=${XDG_PUBLICSHARE_DIR:?}/mail
+
+# Usage {{{1
+this_pgm=${0##*/}
+function usage {
+	desparkle "$this_pgm" PGM
+	sparkle >&2 <<-\
+	===SPARKLE===
+	^F{4}Usage^f: ^T$PGM^t ^Umsg_list^u
+			 Adds each message in ^Tmsg_list^t to webview, where
+			 ^Umsg_list^u is any argument list that ^Tpick^t will understand.
+	       ^T$PGM -h^t
+	         Show this help message.
+	===SPARKLE===
+	exit 0
+} # }}}
+# process commandline ONLY if it is exactly a request for help, 
+# otherwise we'll pass everything to pick
+[[ $* == @(-h|--help|help) ]]&& usage
+(($#))|| die "Missing expected ^Umsg_list^u."
+
+# look for a folder designation, and if we don't get one, use DEFAULT_FLDR
+FLDR=
+for o; do
+	[[ $o == +* ]]|| continue
+	FLDR=${o#+}
+	break
+done
+[[ -n $FLDR ]]|| FLDR=$DEFAULT_FLDR
+
+needs msg-webview needs-cd pick set-msg-viewed use-app-paths
+use-app-paths mail || die '^Buse-app-paths^b ^Vmail^v'
+
+needs-cd -or-die "$mailWork"
+PREFIX=$(<.batch) 2>/dev/null
+
+for msgid in $(pick "$@"); do
+	print -nr -- "$msgid "	# space before next msg OR error message
+	msg-webview "$msgid"
+	set-msg-viewed "$msgid"
+done; print; exit
+
+# Copyright (C) 2026 by Tom Davis <tom@greyshirt.net>.

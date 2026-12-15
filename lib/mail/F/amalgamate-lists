@@ -1,0 +1,28 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:02.11.16z/efb94e>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION ^G(no arguments)^g
+#:   amalgamtes lists of files for mailreader
+
+function amalgamate-lists {
+	local work common s
+	work=$webMailStore/work/
+	common=-msg-list.json
+	print -r -- '{'
+	print -r -- "  \"newest\": \"$PREFIX\","
+	print -r -- '  "batches": {'
+	set -- $work/*-msg-list.json
+	[[ $1 == \**\* ]]|| { # matches found? 
+		# trailing commas are not allowed in json, so treat the last 
+		# specially (not in the while loop)
+		while (($#>1)); do
+			print-tag-file-pair "$1" print-comma
+			shift
+		done
+		print-tag-file-pair "$1" # dont-print-comma (no $2)
+	  }
+	print -r -- '  }'
+	print -r -- '}'
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

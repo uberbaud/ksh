@@ -1,0 +1,17 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:02.38.00z/5acd63f>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION ^G(no arguments)^g
+#:   lists messages for make-for-browser-reader
+
+function list-msgs {
+	local f
+	for f in $webMailStore/$PREFIX-[1-9]*([0-9]).*html; do
+		[[ $f == *\** ]]&& break
+		f=${f##*/???+([0-9])-}
+		f=${f%.html}
+		print -r -- "$f"
+	done | sort -n
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

@@ -210,6 +210,13 @@ wantpath "$CARGO_HOME/bin"			APPEND
 wantpath "$OPAMROOT/default/bin"	APPEND # ocaml
 wantpath "$JDK_PATH"				APPEND
 wantpath "$ROFFTOOLS_PATH"			APPEND
+[[ -x /usr/local/bin/racket-user-bin-paths ]]&& {
+	# racket-user-bin-paths returns multiple (and possibly duplicate) 
+	# colon separated paths, so do each one separately.
+	for p in $(racket-user-bin-paths | tr : \\n); do
+		wantpath "$p" APPEND
+	done
+  }
 
 # input, locale, and such
 set -o vi -o vi-tabcomplete

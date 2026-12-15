@@ -69,7 +69,8 @@ function main { # {{{1
 
 	export QUIETLY=true
 	in-new-term ssh-askfirst "${opts[@]}"
-
+	# return on a good note, in-new-term will need error outputs to pause
+	true
 } #}}}1
 
 needs in-new-term ssh-askfirst use-app-paths

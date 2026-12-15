@@ -1,0 +1,18 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:02.18.34z/7ba9b2>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION ^G(no arguments)^g
+#:   converts text to html for mailreader list
+
+function convert-text-to-html {
+	cat <<-===
+	<!DOCTYPE html>
+	<html lang="en">
+	<head><meta charset="utf-8"><title>msg ${file%%.*}</title></head>
+	<body>
+	===
+	cmark <$1
+	print -- '</body>\n</html>'
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

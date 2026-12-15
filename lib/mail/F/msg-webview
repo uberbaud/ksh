@@ -1,0 +1,37 @@
+# <@(#)tag:tw@lukas.uberbaud.foo,2026-12-08:01.19.56z/265f085>
+# vim: filetype=ksh tabstop=4 textwidth=72 noexpandtab
+#---------------------------------------------------------------------------
+#: FUNCTION ^Umsgno^u
+#:   Add a message part to the webview list
+
+function msg-webview {
+	local num resp file parts html cleanit
+	num=${1:?}
+	[[ $num == [1-9]*([0-9]) ]]|| {
+		warn "Bad msg number: $num"
+		return
+	  }
+	parts=" $(mhlist +$FLDR $num|egrep -o 'text/[a-z-]+'|tr \\n ' ')"
+	cleanit=false
+	if [[ $parts == *\ text/html\ * ]]; then
+		resp=$(mhstore +$FLDR -type text/html "$num" 2>&1)
+		[[ $resp == storing* ]]|| { warn "$resp"; return; }
+		file=${resp##* }
+		[[ ${OPT:-} == -n ]]|| cleanit=true
+	elif [[ $parts == *\ text/plain\ * ]]; then
+		resp=$(mhstore +$FLDR  -type text/plain "$num" 2>&1)
+		[[ $resp == storing* ]]|| { warn "$resp"; return; }
+		file=${resp##* }
+		html=${file%.*}.html
+		convert-text-to-html "$file" >$html
+		file=$html
+	else
+		warn 'No html or plain text parts in msg.'
+		return
+	fi
+	needs-file -or-warn "$file" || return
+	$cleanit && clean-html "$file"
+	make-for-browser-reader "$file"
+}
+
+# Copyright © 2026 by Tom Davis <tom@greyshirt.net>.

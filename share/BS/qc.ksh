@@ -79,7 +79,7 @@ function write-file { #{{{1
 		    CFLAGS  += -std=c23
 		 + -------------------------------------------------------------------- */
 
-		#include <notify_usr.h> /* sparkle(),message(),inform(),caution(),die() */
+		#include <notify_usr.h> /* sparkle, message, brief, bleat, bail, balk */
 		#include <dbg_chkpnt.h> /* DBG_CHKPNT, DBG_LOGIT(msg) */
 		
 		#pragma clang diagnostic push
@@ -105,7 +105,7 @@ function write-file { #{{{1
 
 		    synop();
 
-		    inform( "sizeof(^Vx^v): ^B%lu^b\n", sizeof(x) );
+		    brief( "sizeof(^Vx^v): ^B%lu^b\n", sizeof(x) );
 
 		    return 0;
 		}

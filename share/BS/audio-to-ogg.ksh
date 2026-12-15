@@ -41,7 +41,7 @@ function main { # {{{1
 	local fAudio ogg
 	fAudio=$1
 	ogg=$2
-	ffmpeg -i "$fAudio" -vn -c:a libvorbis -qscale:a $Q "${ogg%.ogg}".ogg
+	ffmpeg -i "$fAudio" -vn -c:a libvorbis -qscale:a "$Q" "${ogg%.ogg}".ogg
 } #}}}1
 
 needs ffmpeg needs-file realpath

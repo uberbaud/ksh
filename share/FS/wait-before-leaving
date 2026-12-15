@@ -50,7 +50,7 @@ function wait-before-leaving {
 		h3 'wait-before-leaving results'
 		$rcIsZero		||	warn "Exited with return code ^E$rc^e."
 		$notTooSoon		||	warn "Exited too quickly. ^G(see SHORTWAIT)^g"
-		$noStderrWrites	||	{ h2 "$1 2>$tempF"; vis -cot "$tempF"; }
+		$noStderrWrites	||	{ h2 "$1 2>$tempF"; /usr/bin/vis -cot "$tempF"; }
 
 		forceline
 		tput civis; stty -echo

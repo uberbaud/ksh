@@ -5,7 +5,7 @@
 #:   Wrapper
 
 needs f-v
-function f-vis {
+function f-vim {
 	X11TERM_CLASS=Neovim		\
 	X11TERM_NAME=neovim			\
 	VISUAL=/usr/local/bin/nvim	\
